@@ -1,0 +1,259 @@
+/* =========================
+   RESET
+========================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* =========================
+   BODY
+========================= */
+body{
+    font-family:'Poppins',sans-serif;
+    color:#eaeaea;
+    overflow-x:hidden;
+    background:#050505;
+    position:relative;
+}
+
+/* =========================
+   CINEMATIC BACKGROUND
+========================= */
+body::before{
+    content:"";
+    position:fixed;
+    top:-50%;
+    left:-50%;
+    width:200%;
+    height:200%;
+    z-index:-2;
+
+    background:
+        radial-gradient(circle at 20% 30%, rgba(0,255,255,0.10), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(255,0,255,0.06), transparent 45%),
+        linear-gradient(180deg,#000,#0a0a0a,#050505);
+
+    animation:bgMove 25s ease-in-out infinite;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+
+    background:
+        radial-gradient(circle at 10% 90%, rgba(0,255,255,0.04), transparent 50%),
+        radial-gradient(circle at 90% 10%, rgba(255,0,255,0.04), transparent 50%);
+
+    mix-blend-mode:screen;
+}
+
+@keyframes bgMove{
+    0%{transform:translate(0,0);}
+    50%{transform:translate(25px,-25px);}
+    100%{transform:translate(0,0);}
+}
+
+/* =========================
+   HEADER
+========================= */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 25px;
+
+    background:rgba(15,15,15,0.6);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+/* =========================
+   LOGO
+========================= */
+.logo-box{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo{
+    width:40px;
+    height:40px;
+    object-fit:contain;
+    transition:0.3s;
+}
+
+.logo:hover{
+    transform:scale(1.15);
+}
+
+/* =========================
+   SEARCH
+========================= */
+#searchBox{
+    padding:8px 12px;
+    border-radius:20px;
+    border:none;
+    outline:none;
+    width:200px;
+    background:#1a1a1a;
+    color:white;
+}
+
+#searchBox:focus{
+    box-shadow:0 0 10px cyan;
+}
+
+/* =========================
+   NAV
+========================= */
+nav a{
+    color:#ccc;
+    margin-left:15px;
+    text-decoration:none;
+    font-size:13px;
+    text-transform:uppercase;
+}
+
+nav a:hover{
+    color:#00ffff;
+}
+
+/* =========================
+   TITLE
+========================= */
+.title{
+    text-align:center;
+    margin:20px;
+    font-family:'Bebas Neue',sans-serif;
+    letter-spacing:2px;
+}
+
+/* =========================
+   MOVIE GRID
+========================= */
+.movie-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:18px;
+    padding:20px;
+}
+
+/* =========================
+   MOVIE CARD
+========================= */
+.movie{
+    position:relative;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.movie img{
+    width:100%;
+    border-radius:12px;
+    filter:brightness(0.85);
+    transition:0.3s;
+}
+
+.movie:hover{
+    transform:scale(1.08);
+    z-index:2;
+}
+
+.movie:hover img{
+    filter:brightness(0.6);
+}
+
+/* hover text */
+.movie .hoverText{
+    position:absolute;
+    bottom:10px;
+    left:10px;
+    font-size:12px;
+    opacity:0;
+    color:#00ffff;
+    transition:0.3s;
+}
+
+.movie:hover .hoverText{
+    opacity:1;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer{
+    text-align:center;
+    padding:20px;
+    color:#777;
+    font-size:13px;
+}
+
+/* =========================
+   LOADER
+========================= */
+#loader{
+    position:fixed;
+    inset:0;
+    background:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    animation:fadeOut 2s forwards;
+    animation-delay:2s;
+}
+
+#loader h1{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:40px;
+    color:#00ffff;
+}
+
+@keyframes fadeOut{
+    to{opacity:0;visibility:hidden;}
+}
+
+/* =========================
+   TRAILER PLAYER (IMPORTANT FIX)
+========================= */
+#playerBox{
+    display:none;
+    text-align:center;
+    margin:20px auto;
+}
+
+#player{
+    width:80%;
+    height:400px;
+    border-radius:12px;
+    box-shadow:0 0 25px rgba(0,255,255,0.3);
+}
+
+/* =========================
+   MOBILE
+========================= */
+@media(max-width:600px){
+    header{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    #searchBox{
+        width:100%;
+    }
+
+    nav{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    #player{
+        width:95%;
+        height:250px;
+    }
+}

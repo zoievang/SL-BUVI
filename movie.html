@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+    <script>
+loadMovies("movies");
+</script>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SL BUVI</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+</head>
+
+
+
+<header>
+    <div class="logo-box">
+        <img src="cutmypic.png" class="logo">
+        <h1>Movie Hub</h1>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="movie.html">Movie</a>
+        <a href="cartoon.html">Cartoon</a>
+        <a href="about.html">About</a>
+    </nav>
+</header>
+
+<body>
+    <canvas id="particles"></canvas>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+fetch("data/movies.json")
+.then(res => res.json())
+.then(data => {
+    const movie = data[id];
+    document.getElementById("title").innerText = movie.title;
+    document.getElementById("image").src = movie.image;
+});
+</script>
+
+</body>
+</html>
